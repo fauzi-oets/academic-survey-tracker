@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Survey Network Tracker",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Records what your browser sends while you fill in a survey: personal info found, who received it, and proof of submission.",
   "permissions": [
     "webRequest",
