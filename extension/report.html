@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey Network Tracker — Report</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Survey Network Tracker</h1>
+    <p class="muted">What your browser sent while you did the survey. Refresh this page after you finish.</p>
+  </div>
+  <div class="actions no-print">
+    <button id="refresh">Refresh</button>
+  </div>
+</header>
+
+<main>
+  <section id="empty" class="card" hidden>
+    <h2>No recordings yet</h2>
+    <ol>
+      <li>Open the survey in a tab.</li>
+      <li>Click the extension icon and choose <b>Record this tab</b>.</li>
+      <li>Do the survey and submit it. Wait a few seconds.</li>
+      <li>Click <b>Stop recording</b>, then refresh this page.</li>
+    </ol>
+  </section>
+
+  <section id="summary" class="card" hidden>
+    <div class="row no-print">
+      <label>Recording <select id="picker"></select></label>
+      <span class="spacer"></span>
+      <button id="export">Export JSON</button>
+      <button id="print">Print / PDF</button>
+      <button id="delete" class="danger">Delete</button>
+    </div>
+    <dl class="facts">
+      <dt>Survey</dt><dd id="f-url"></dd>
+      <dt>Survey website</dt><dd id="f-domain"></dd>
+      <dt>Started</dt><dd id="f-start"></dd>
+      <dt>Ended</dt><dd id="f-end"></dd>
+      <dt>Requests sent</dt><dd id="f-count"></dd>
+      <dt>Recording fingerprint (SHA-256)</dt><dd id="f-sha" class="mono"></dd>
+    </dl>
+    <p id="still-recording" class="warn" hidden>Still recording. Click <b>Stop recording</b> in the extension when you're done.</p>
+  </section>
+
+  <section id="s-personal" class="card" hidden>
+    <h2>1. Personal info found</h2>
+    <p class="muted">Your own details (from Settings) are marked <span class="pill own">yours</span>. Data sent to other companies is marked <span class="pill third">third party</span>.</p>
+    <table><thead><tr><th>What</th><th>Item</th><th>Sent to</th><th>Where in the request</th><th>Example</th></tr></thead><tbody id="t-personal"></tbody></table>
+  </section>
+
+  <section id="s-who" class="card" hidden>
+    <h2>2. Who received it</h2>
+    <p class="muted">Your IP address is visible to every server listed here.</p>
+    <table><thead><tr><th>Website</th><th>Party</th><th>Known as</th><th>Requests</th></tr></thead><tbody id="t-who"></tbody></table>
+  </section>
+
+  <section id="s-proof" class="card" hidden>
+    <h2>3. Submission proof</h2>
+    <p class="muted">Requests that sent your answers to the survey. Tick or untick to correct the guess.</p>
+    <p>Submission fingerprint (SHA-256): <span id="sub-sha" class="mono"></span></p>
+    <div id="proof"></div>
+  </section>
+
+  <section id="s-all" class="card" hidden>
+    <details>
+      <summary><h2 class="inline">4. All requests</h2></summary>
+      <table><thead><tr><th>Time</th><th>Method</th><th>Website</th><th>Type</th><th>Status</th><th>Submission?</th></tr></thead><tbody id="t-all"></tbody></table>
+    </details>
+  </section>
+
+  <section id="s-send" class="card no-print" hidden>
+    <h2>Send to database</h2>
+    <p class="muted">Sends your survey answers (including your name, email and ORCID, as you gave them in the survey), the data the survey collected about you, and a cleaned network summary: which websites got data, cookie and tracker names, and fingerprints. Cookie values and login tokens are never sent.</p>
+    <button id="send-preview">Preview what will be sent</button>
+    <div id="send-box" hidden>
+      <ul id="send-summary"></ul>
+      <details><summary>Show the exact data</summary><pre id="preview"></pre></details>
+      <label class="consent"><input type="checkbox" id="send-consent"> <span id="send-consent-text"></span></label>
+      <button id="send-confirm" class="primary" disabled>Confirm send</button>
+    </div>
+    <p id="send-result"></p>
+  </section>
+
+  <section class="card no-print">
+    <h2>Settings — your details to look for</h2>
+    <p class="muted">Values stay on this computer and are never uploaded. Labels (e.g. "Email") are included in the summary, so don't put personal details in a label.</p>
+    <div id="pv-list"></div>
+    <div class="row">
+      <button id="pv-add">Add a detail</button>
+      <button id="pv-save" class="primary">Save</button>
+      <span id="pv-msg" class="muted"></span>
+    </div>
+  </section>
+</main>
+<script src="report.js" type="module"></script>
+</body>
+</html>
